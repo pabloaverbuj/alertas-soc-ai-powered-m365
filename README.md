@@ -25,7 +25,7 @@ Un proyecto para convertir señales dispersas de Microsoft 365 en reportes, aler
 - playbooks de respuesta a incidentes;
 - flujos asistidos por agentes para triage, hunting, scoring y remediación controlada.
 
-El objetivo es tener a mano una orquestacion de alertas automatizada en canales de Microsoft Teams sin tener que utilizar capas de alertas extra con sistemas de terceros. solo utilizar lo que esta el stack de microsoft 365 a bajo costo.
+El objetivo es tener una orquestación de alertas automatizada en canales de Microsoft Teams sin sumar capas de alertas de terceros: solo se usa lo que ya trae el stack de Microsoft 365, a bajo costo.
 
 ## Para Quién Es
 
@@ -293,3 +293,7 @@ El proyecto está en formato **scaffold operativo**: tiene módulos, runbook, do
 ## Nota
 
 Este repositorio nace como un proyecto práctico de automatización SOC para Microsoft 365. Está pensado para ser útil, adaptable y transparente: que otros administradores puedan tomarlo, entenderlo, modificarlo y usarlo como base para madurar su propia operación de seguridad.
+
+## Licencia
+
+MIT. Ver [LICENSE](LICENSE).

@@ -126,7 +126,7 @@ Contenido real poblado: roles Global Administrator / Privileged Role Administrat
 | `SocAi-TeamsWebhook` | Sí | URL del webhook (reusa el de Maester) | Deploy (copia de Maester) |
 | `SocAi-AbuseChKey` | Sí | API key ThreatFox (opcional; vacía hoy) | Manual |
 | `SocAi-LastState` | No | Snapshot JSON para el delta | El runbook (cada corrida) |
-| `SocAi-LogoB64` | No | Isologo PNG en base64 | Deploy (desde `config/geologo.b64.txt`) |
+| `SocAi-LogoB64` | No | Logo PNG en base64 | Deploy (desde `config/logo.b64.txt`, opcional y no versionado) |
 | `SocAi-AnthropicKey` | Sí | Fallback Anthropic (TODO, sin usar) | — |
 
 **Secretas:** TeamsWebhook, AbuseChKey, AnthropicKey. **No secretas pero confidenciales:** CrownJewels. **No secretas:** Settings, LastState, LogoB64.
@@ -142,9 +142,9 @@ Contenido real poblado: roles Global Administrator / Privileged Role Administrat
 Genera el reporte como **documento formal** y lo entrega.
 
 - **`New-SocReport`** — arma el objeto reporte: título, modo, período, ejecutivo (IA), `$Data`, y el plan de remediación (`Build-SocRemediation`).
-- **`ConvertTo-SocHtml`** — render del documento: portada con **banda oscura + logo oficial** (`cid:geologo`), tabla de metadatos, **KPI cards**, **panel visual** (tortas QuickChart + barras CSS), índice numerado, secciones 1–6 con tablas y badges de severidad, y plan de remediación priorizado.
+- **`ConvertTo-SocHtml`** — render del documento: portada con **banda oscura + logo** (`cid:logo`), tabla de metadatos, **KPI cards**, **panel visual** (tortas QuickChart + barras CSS), índice numerado, secciones 1–6 con tablas y badges de severidad, y plan de remediación priorizado.
 - **Branding** (sección 7 de este doc / toolkit): paleta de marca (azul `#0000FF` primario, negro `#2D2F31`, naranjas, amarillo), fuente Inter Tight. CSS inline en `Get-SocHtmlShell`.
-- **Logo inline** — `Send-SocEmail` adjunta el PNG como `fileAttachment` `isInline=true contentId=geologo`; el HTML lo referencia con `cid:geologo` (Outlook no renderiza data-URI).
+- **Logo inline** — `Send-SocEmail` adjunta el PNG como `fileAttachment` `isInline=true contentId=logo`; el HTML lo referencia con `cid:logo` (Outlook no renderiza data-URI).
 - **Panel visual** — `New-SocChartPair` (torta + barras), `New-SocBarChart`, `New-SocPie` (QuickChart), `New-SocWowBadge`.
 - **Render Markdown de la IA** — `ConvertFrom-SocMarkdown` soporta encabezados `##/###`, **negritas**, listas ordenadas/no, y **tablas markdown** (para la tabla de observabilidad probabilística).
 - **Plan de remediación** — `Build-SocRemediation` deriva acciones P1/P2/P3 de los hallazgos (incidentes críticos, drift, high-risk users, device-code, gaps, endpoints).
@@ -248,7 +248,7 @@ Arma un JSON **rico** (no solo resúmenes) para que la IA pueda hacer triage y c
 
 - **Remitente / destinatarios:** `admin@example.com` (config `delivery.email`).
 - **API:** Microsoft Graph `/users/{from}/sendMail` (requiere app role **`Mail.Send`**).
-- **Cuerpo:** HTML completo. **Logo inline** (`cid:geologo`). **`saveToSentItems = false`**.
+- **Cuerpo:** HTML completo. **Logo inline** (`cid:logo`). **`saveToSentItems = false`**.
 - **Encoding:** el body se envía como bytes UTF-8 (`charset=utf-8`) y todo el texto pasa por `HtmlEncode` (entidades) → sin mojibake en ningún cliente.
 - **Si no llega:** ver Troubleshooting (sección 20).
 
@@ -330,7 +330,7 @@ Arma un JSON **rico** (no solo resúmenes) para que la IA pueda hacer triage y c
 - **Probar critical:** igual con `@{Mode='critical'}` (solo notifica si hay señal).
 - **IA activa vs no configurada:** si la sección 1 trae las 8 secciones → IA OK; si dice "Capa IA no disponible" + resumen determinista → revisar el recurso/rol Azure OpenAI.
 - **Actualizar destinatarios:** editar `settings.json` `delivery.email.to[]` y re-subir la variable `SocAi-Settings` (o re-correr deploy).
-- **Actualizar logo:** reemplazar `config/geologo.b64.txt` (PNG→base64) y re-subir `SocAi-LogoB64`.
+- **Actualizar logo:** guardar el PNG en base64 en `config/logo.b64.txt` (no se versiona) y re-subir `SocAi-LogoB64`.
 - **Actualizar crown jewels:** editar `config/crown-jewels.json` y re-subir `SocAi-CrownJewels`.
 - **Reiniciar línea base semanal:** vaciar `SocAi-LastState` ⇒ próxima corrida reporta "sin línea base".
 - **Revisar estado anterior:** leer el valor de `SocAi-LastState`.
@@ -349,7 +349,7 @@ Arma un JSON **rico** (no solo resúmenes) para que la IA pueda hacer triage y c
 | **ThreatFox sin key** | `SocAi-AbuseChKey` vacía → feed omitido (esperado). |
 | **Teams no publica** | Webhook vacío/incorrecto o flujo de Workflows caído; verificar `SocAi-TeamsWebhook`. |
 | **Email no llega** | Falta `Mail.Send`, buzón emisor inexistente, o destinatario inválido. |
-| **Logo no aparece** | Outlook con imágenes bloqueadas ("descargar imágenes") o `SocAi-LogoB64` vacía; `alt="Contoso"` de fallback. |
+| **Logo no aparece** | Outlook con imágenes bloqueadas ("descargar imágenes") o `SocAi-LogoB64` vacía; `alt="Logo"` de fallback. |
 | **Password spray sin datos** | Sin SigninLogs en la ventana, o sin fallos 50126. |
 | **Device-code "expuesto"** | La CA que bloquea device-code está en report-only (hallazgo real, no bug). |
 | **LastState no se guarda** | La variable debe existir (la crea el deploy); `Set-AutomationVariable` no la crea. |

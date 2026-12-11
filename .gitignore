@@ -28,3 +28,6 @@ config/crown-jewels.json
 
 # Documentos editables/exportados con posible informacion interna
 docs/*.docx
+
+# Logo de la organización (PNG en base64): local, no versionar
+config/logo.b64.txt
