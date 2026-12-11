@@ -291,7 +291,7 @@ function ConvertTo-SocHtml {
     )
 
     # =================== PORTADA / METADATOS ===================
-    [void]$S.Append("<div class='coverband'><img src='cid:geologo' alt='Contoso' width='220' style='display:block;border:0'></div>")
+    [void]$S.Append("<div class='coverband'><img src='cid:logo' alt='Logo' width='220' style='display:block;border:0'></div>")
     [void]$S.Append("<div class='cover'>")
     [void]$S.Append("<div class='kicker'>INFORME DE SEGURIDAD &middot; CONFIDENCIAL - USO INTERNO</div>")
     [void]$S.Append("<h1>$(ConvertTo-SocEnc $Report.Title)</h1>")
@@ -777,14 +777,14 @@ function Send-SocTeams {
 
 function Send-SocEmail {
     param([object] $Report, [string] $Html, [object] $Settings)
-    # Logo oficial como adjunto inline (cid:geologo) - base64 en Automation Variable. CID porque Outlook no renderiza data-URI.
+    # Logo oficial como adjunto inline (cid:logo) - base64 en Automation Variable. CID porque Outlook no renderiza data-URI.
     $logo = Get-SocSecret -Name 'SocAi-LogoB64'
     $attachments = @()
     if ($logo) {
         $attachments = @(@{
             '@odata.type' = '#microsoft.graph.fileAttachment'
-            name          = 'geologo.png'; contentType = 'image/png'
-            contentBytes  = $logo; isInline = $true; contentId = 'geologo'
+            name          = 'logo.png'; contentType = 'image/png'
+            contentBytes  = $logo; isInline = $true; contentId = 'logo'
         })
     }
     $mail = @{

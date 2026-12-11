@@ -70,7 +70,10 @@ Set-Var 'SocAi-LastState'   '' $false   # estado para el delta semana-a-semana (
 Set-Var 'SocAi-LastCriticalSig' '' $false   # firma de señales críticas para dedupe (no renotificar idéntico cada hora)
 Set-Var 'SocAi-Tickets'         '' $false   # tickets SOC (#9): estado/owner/due persistente + evidencia
 Set-Var 'SocAi-SocAlerts'       '' $false   # puente a agentes interactivos: alertas normalizadas (las lee agents-soc/ingest/Import-SocAlerts.ps1)
-Set-Var 'SocAi-LogoB64'     (Get-Content (Join-Path $PSScriptRoot '..\config\geologo.b64.txt') -Raw) $false   # isologo oficial (PNG base64) adjunto inline en el mail
+# Logo opcional: PNG en base64 en config/logo.b64.txt (no se versiona). Sin ese archivo, el mail sale sin logo.
+$logoPath = Join-Path $PSScriptRoot '..\config\logo.b64.txt'
+$logoB64  = if (Test-Path $logoPath) { Get-Content $logoPath -Raw } else { '' }
+Set-Var 'SocAi-LogoB64'     $logoB64 $false   # logo de la organización (PNG base64) adjunto inline en el mail
 # NOTA: Mail.Send permite enviar como buzones del tenant. Definí from/to en config/settings.json.
 
 # 5) Construir runbook combinado (módulos inline + orquestador) e importarlo.
